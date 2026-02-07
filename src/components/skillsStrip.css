@@ -1,0 +1,83 @@
+/* SECTION */
+.skills-strip {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  margin: 4rem 0;
+  position: relative;
+
+  /* soft edge fade */
+  
+}
+
+/* TRACK */
+.skills-track {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  width: max-content;
+
+  animation: marquee 28s linear infinite;
+}
+
+/* LOGO BASE */
+.skill-logo {
+  width: 64px;
+  height: 148px;
+
+  opacity: 1;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* HOVER EFFECT */
+.skill-logo:hover {
+  opacity: 1;
+  transform: translateY(-6px) scale(1.08) ;
+
+  /* shape-aware glow */
+  filter:
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.18))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.15));
+}
+
+
+/* OPTIONAL: smoother hover during motion */
+.skills-strip {
+  pointer-events: none;
+}
+
+.skill-logo {
+  pointer-events: auto;
+}
+
+/* WRAPPER */
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADING */
+.skills-heading {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+
+/* ANIMATION */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--scroll-distance)));
+  }
+}
